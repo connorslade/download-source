@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Download Source",
+  "version": "0.1.0",
+  "description": "Tags downloaded files with metadata indicating their source web address.",
+  "permissions": ["downloads", "nativeMessaging"],
+
+  "background": {
+    "scripts": ["index.js"]
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+        "id": "download-source@connorslade.com",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

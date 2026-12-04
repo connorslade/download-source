@@ -1,0 +1,7 @@
+{
+  "name": "download_source",
+  "description": "Example host for native messaging",
+  "path": "MUST BE ABSOLUTE PATH TO EXECUTABLE",
+  "type": "stdio",
+  "allowed_extensions": ["download-source@connorslade.com"]
+}
