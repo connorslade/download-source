@@ -1,0 +1,7 @@
+{
+  "Name": "Download Source",
+  "Id": "com.connorslade.downloadsource",
+  "MimeTypes": {
+    "text/plain": { "Version": "0.1" }
+  }
+}
