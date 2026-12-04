@@ -48,16 +48,11 @@ fn handle(transport: &mut Transport, pending: &mut HashMap<u32, Download>) -> Re
         }
         Message::Finish { id } => {
             if let Some(download) = pending.remove(&id) {
+                xattr::set(&download.path, "user.xdg.comment", download.site.as_bytes())?;
                 xattr::set(
                     &download.path,
-                    "user.download.source",
+                    "user.xdg.origin.url",
                     download.download.as_bytes(),
-                )?;
-
-                xattr::set(
-                    &download.path,
-                    "user.download.page",
-                    download.site.as_bytes(),
                 )?;
             }
         }
