@@ -2,10 +2,16 @@
 
 source $LIB_YSH/args.ysh
 
-parser (&spec) { arg output }
-var out = $(pwd) ++ "/" ++ parseArgs(spec, ARGV).output
+parser (&spec) {
+    flag -e --extension (Str)
+    flag -k --keep
+    arg output
+}
 
-if (not out.endsWith('.zip')) {
+var args = parseArgs(spec, ARGV)
+var base = $(pwd) ++ "/"
+
+if (not args.output.endsWith('.zip')) {
     error "Output file must be a .zip"
 }
 
@@ -18,8 +24,16 @@ cd $base {
     cd native { cargo b -r }
     cp native/target/release/native package/download_source
     cp native/manifest.json package
-    zip -j package/extension.xpi extension/* > /dev/null
 
-    zip -j $out package/*
-    rm -rf package
+    if (args.extension) {
+        cp $[base ++ args.extension] package/extension.xpi
+    } else {
+        zip -j package/extension.xpi extension/* > /dev/null
+    }
+
+    zip -j $[base ++ args.output] package/*
+
+    if (not args.keep) {
+        rm -rf package
+    }
 }
