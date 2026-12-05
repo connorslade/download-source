@@ -1,0 +1,25 @@
+#!/bin/ysh
+
+source $LIB_YSH/args.ysh
+
+parser (&spec) { arg output }
+var out = $(pwd) ++ "/" ++ parseArgs(spec, ARGV).output
+
+if (not out.endsWith('.zip')) {
+    error "Output file must be a .zip"
+}
+
+var base = $(dirname $(realpath $0)) ++ "/../"
+cd $base {
+    mkdir package
+    cp README.md package
+    cp scripts/install.sh package
+
+    cd native { cargo b -r }
+    cp native/target/release/native package/download_source
+    cp native/manifest.json package
+    zip -j package/extension.xpi extension/* > /dev/null
+
+    zip -j $out package/*
+    rm -rf package
+}

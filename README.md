@@ -11,4 +11,11 @@ the [dolphin file browser](https://apps.kde.org/dolphin/) recognizes the origin 
 
 ## installation
 
-make sure to install both the [extension](extention) and the [native executable](native) / [manifest](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Native_manifests#manifest_location). maybe ill get around to writing better docs here.
+download and extract the `.zip` from the [latest release](https://github.com/connorslade/download-source/releases).
+
+in order to set extended file attributes, a helper library must be installed before the browser extension.
+this can be done automatically by running the provided `install.sh` script.
+then you can [manually install](https://wiki.mozilla.org/Installing_Extensions) the `extension.xpi` as a firefox extension.
+
+alternatively to install manually, you can move `manifest.json` into a [supported directory](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Native_manifests#manifest_location) and modify it's `path` property to match that of the downloaded `download_source` binary.
+note that the manifest file can have any valid JSON file name.
