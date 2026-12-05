@@ -7,6 +7,8 @@ use crate::transport::Transport;
 
 mod transport;
 
+const VERSION: &str = env!("CARGO_PKG_VERSION");
+
 #[derive(Deserialize, Debug)]
 #[serde(tag = "type")]
 enum Message {
@@ -28,7 +30,14 @@ struct Download {
 }
 
 fn main() {
-    let mut transport = Transport::connect();
+    let Some(mut transport) = Transport::connect() else {
+        println!("This executable is not intended to be run manually.");
+        println!("Please consult the documentation.");
+        println!("\ndownload-source v{VERSION} by Connor Slade",);
+        println!("https://github.com/connorslade/download-source");
+        return;
+    };
+
     let mut pending = HashMap::new();
 
     loop {

@@ -1,4 +1,4 @@
-use std::io::{BufReader, BufWriter, Read, Stdin, Stdout, Write, stdin, stdout};
+use std::io::{BufReader, BufWriter, IsTerminal, Read, Stdin, Stdout, Write, stdin, stdout};
 
 use anyhow::Result;
 use serde::Serialize;
@@ -10,11 +10,12 @@ pub struct Transport {
 }
 
 impl Transport {
-    pub fn connect() -> Self {
-        Self {
-            reader: BufReader::new(stdin()),
-            writer: BufWriter::new(stdout()),
-        }
+    pub fn connect() -> Option<Self> {
+        let (stdin, stdout) = (stdin(), stdout());
+        (!stdin.is_terminal() && !stdout.is_terminal()).then(|| Self {
+            reader: BufReader::new(stdin),
+            writer: BufWriter::new(stdout),
+        })
     }
 
     pub fn receive(&mut self) -> Result<Value> {
